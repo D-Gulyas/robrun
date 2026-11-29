@@ -176,7 +176,12 @@ kbd { font: 11px/1 ui-monospace, Consolas, monospace; padding: 3px 6px; border-r
 }
 .toc button:hover b { background: rgba(255, 255, 255, .16); }
 .toc button.active b { background: var(--c); color: #0d0f12; box-shadow: 2px 2px 0 #000; }
-.toc small { margin-left: auto; color: var(--muted); font-size: 11.5px; }
+.toc button > span { flex: 1; min-width: 0; }
+/* Seitenangabe: nie umbrechen, feste Breite, rechtsbündig – so stehen alle „S. N“ in einer Spalte */
+.toc small {
+  flex: none; min-width: 34px; margin-left: auto; text-align: right; white-space: nowrap;
+  color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums;
+}
 
 .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .thumb { position: relative; border: 2px solid transparent; border-radius: 5px; padding: 0; overflow: hidden; background: #0b2340; aspect-ratio: 1312 / 1855; }
