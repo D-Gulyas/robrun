@@ -33,6 +33,11 @@ META = {
                     "chapters": ["Das Prinzip", "Die vier Listen", "Notoriety-Bonus auf Kisten (Smuggler)", "Basic – 7 Sets",
                                  "Uncommon – 7 Sets", "Wo du die Masse-Items stiehlst", "Special – 10 Sets", "Unique – 10 Sets",
                                  "Tricks: Schneller zur Kiste", "Nicht belegt"]},
+    "Raid-Decoder": {"code": "raid", "title": "Raid & Decoder", "sub": "Operation: Einbruch", "color": "#3fa9ff", "icon": "🔓",
+                     "desc": "Spielerbasen knacken: Decoder-Bedarf pro Gebäude, Sicherungen, Alarme und Taktik für Angreifer.",
+                     "chapters": ["So funktioniert ein Raid", "Die Decoder", "Decoder-Bedarf pro Gebäude",
+                                  "Spezial: Small House je nach Sicherungen", "Was die Verteidiger einbauen",
+                                  "Nach dem Knacken", "Räumungsrecht (Eviction Right)", "Taktik für Angreifer"]},
 }
 
 
