@@ -49,6 +49,23 @@
       </div>
     </a>`).join('');
 
+  // Kartenreihe: Mausrad blättert seitwärts (eine Karte pro Raste), solange die Reihe breiter als der Bildschirm ist
+  const cardsEl = $('#cards');
+  let wheelLock = 0;
+  cardsEl.addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // Trackpad-Wischen seitwärts: nativ
+    const max = cardsEl.scrollWidth - cardsEl.clientWidth;
+    if (max <= 0) return;
+    const atEdge = e.deltaY < 0 ? cardsEl.scrollLeft <= 1 : cardsEl.scrollLeft >= max - 1;
+    if (atEdge) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now < wheelLock) return;
+    wheelLock = now + 220;
+    const step = cardsEl.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(cardsEl).columnGap || 0);
+    cardsEl.scrollBy({ left: Math.sign(e.deltaY) * step, behavior: 'smooth' });
+  }, { passive: false });
+
   // ---------- Lesemodus ----------
   const stage = $('#stage');
   const pagesEl = $('#pages');
